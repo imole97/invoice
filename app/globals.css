@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+:root {
+  height: 100%;
+}
+
+/* A4 canvas sizing for preview */
+.a4 {
+  width: 100%;
+  max-width: 794px; /* 210mm at 96dpi -> ~795px */
+  min-height: 1123px; /* 297mm at 96dpi -> ~1123px */
+  background: white;
+}
+
+/* Responsive scaling for preview wrapper */
+@media (max-width: 820px) {
+  #invoice-preview.a4 {
+    width: 100%;
+    min-height: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
